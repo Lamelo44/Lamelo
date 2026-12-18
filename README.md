@@ -6,11 +6,11 @@ Jeu de motocross freestyle 3D jouable dans le navigateur, sans serveur ni étape
 
 Ouvre `index.html` depuis un serveur statique ou la page GitHub Pages du dépôt.
 
-- `Z` accélérer · `S` freiner · `Q` / `D` tourner
+- `Z` accélérer · `S` freiner · `Q` / `D` tourner; les commandes sont lissées pour éviter les virages brusques
 - Maintenir puis relâcher `Espace` pour charger et déclencher un saut
-- `↑` / `↓` en l'air : frontflip / backflip · `Q` / `D` en l'air : rotation
+- `↑` / `↓` en l'air : frontflip / backflip · maintenir `Q` / `D` en l'air : spin
 - `A` No Hander · `E` Superman · `R` Heel Clicker · `F` Can Can · `T` Tsunami · `W` Whip
-- Caméra fixe derrière la moto · `Échap` pause
+- Caméra isométrique verrouillée sur la moto · `Échap` pause
 
 Les points des figures ne sont accordés qu'après une réception correcte. Le score, le record, la couleur de la moto et le meilleur combo sont conservés dans `localStorage`. Le bouton `♫` coupe ou réactive l'ambiance et le moteur.
 
@@ -25,7 +25,7 @@ Le dépôt doit être public pour publier avec GitHub Pages sur les offres GitHu
 
 ## Version actuelle
 
-La version actuelle comprend une moto low-poly, un pilote articulé en tenue de motocross avec protections, des poses dédiées aux figures freestyle et des mouvements visibles de la moto en l'air. La caméra reste verrouillée derrière la moto à distance constante, sans zoom, secousse ni changement de vue. La piste procédurale comprend des biomes, cactus, rochers, mesas et balises de tremplins, avec une ambiance de vent et un moteur synthétisés localement par Web Audio. La poussière suit la moto; les réceptions déclenchent un anneau au sol et une gerbe de poussière. Le garage avec motos et équipements déblocables reste une évolution future.
+La version actuelle comprend une moto low-poly, un pilote articulé en tenue de motocross, des commandes fluides avec suivi de pente sur les rampes et une caméra isométrique verrouillée sur la moto avec ombres dynamiques. La piste de terre est bordée de talus, d'arches FMX, de tentes paddock, de bottes de paille, de piles de pneus, de tours d'éclairage, de panneaux, de barrières, de cactus, d'arbres multi-niveaux, de rochers groupés, de mesas à sommet plat et de couverture végétale. La poussière suit la moto et les réceptions déclenchent un anneau au sol et une gerbe de poussière. L'ambiance de vent et le moteur sont synthétisés localement par Web Audio.
 
 ## Limites connues
 
