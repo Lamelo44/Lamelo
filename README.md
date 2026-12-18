@@ -25,7 +25,7 @@ Le dépôt doit être public pour publier avec GitHub Pages sur les offres GitHu
 
 ## Version actuelle
 
-La version actuelle comprend une moto low-poly, un pilote articulé avec des poses dédiées pour les figures freestyle, une piste procédurale plus détaillée avec biomes, cactus, rochers, mesas et balises de tremplins, ainsi qu'une ambiance de vent et un son de moteur synthétisés localement avec Web Audio. Le garage avec motos, pièces et équipements déblocables reste une évolution future.
+La version actuelle comprend une moto low-poly, un pilote articulé avec des poses dédiées pour les figures freestyle, une piste procédurale plus détaillée avec biomes, cactus, rochers, mesas et balises de tremplins, ainsi qu'une ambiance de vent et un son de moteur synthétisés localement avec Web Audio. La poussière est émise par la moto en mouvement; les réceptions déclenchent un anneau au sol, une gerbe de poussière et une légère secousse de caméra. Le garage avec motos, pièces et équipements déblocables reste une évolution future.
 
 ## Limites connues
 
