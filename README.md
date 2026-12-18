@@ -9,8 +9,9 @@ Ouvre `index.html` depuis un serveur statique ou la page GitHub Pages du dépôt
 - `Z` accélérer · `S` freiner · `Q` / `D` tourner; les commandes sont lissées pour éviter les virages brusques
 - Maintenir puis relâcher `Espace` pour charger et déclencher un saut
 - `↑` / `↓` en l'air : frontflip / backflip · maintenir `Q` / `D` en l'air : spin
-- `A` / `1` No Hander · `E` / `2` Superman · `R` / `3` Heel Clicker · `F` / `4` Can Can · `T` / `5` Tsunami · `W` / `6` Whip
-- Caméra 3e personne dynamique derrière la moto · `Échap` pause
+- `A`/`1` No Hander · `E`/`2` Superman · `R`/`3` Heel Clicker · `F`/`4` Can Can · `T`/`5` Tsunami · `W`/`6` Whip
+- `G`/`7` Nac Nac · `C`/`8` Cordova · `V`/`9` Indian Air · `B`/`0` Lazy Boy · `N` Cliffhanger · `Y` Kiss of Death
+- `M` changer d'ambiance lumineuse (Plein jour, Coucher de soleil, Crépuscule, Aube brumeuse) · `Échap` pause
 
 Les points des figures ne sont accordés qu'après une réception correcte. Le score, le record, la couleur de la moto et le meilleur combo sont conservés dans `localStorage`. Le bouton `♫` coupe ou réactive l'ambiance et le moteur.
 
