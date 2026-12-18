@@ -8,11 +8,11 @@ Ouvre `index.html` depuis un serveur statique ou la page GitHub Pages du dépôt
 
 - `Z` accélérer · `S` freiner · `Q` / `D` tourner
 - Maintenir puis relâcher `Espace` pour charger et déclencher un saut
-- `↑` / `↓` en l'air : backflip / frontflip · `Q` / `D` en l'air : rotation
+- `↑` / `↓` en l'air : frontflip / backflip · `Q` / `D` en l'air : rotation
 - `A` No Hander · `E` Superman · `R` Heel Clicker · `F` Can Can · `T` Tsunami · `W` Whip
 - `C` changer la caméra · `Échap` pause
 
-Les points des figures ne sont accordés qu'après une réception correcte. Le score, le record, la couleur de la moto et le meilleur combo sont conservés dans `localStorage`.
+Les points des figures ne sont accordés qu'après une réception correcte. Le score, le record, la couleur de la moto et le meilleur combo sont conservés dans `localStorage`. Le bouton `♫` coupe ou réactive l'ambiance et le moteur.
 
 ## Publier sur GitHub Pages
 
@@ -25,10 +25,11 @@ Le dépôt doit être public pour publier avec GitHub Pages sur les offres GitHu
 
 ## Version actuelle
 
-La première version comprend une moto et un pilote low-poly en 3D, une piste procédurale qui se renouvelle, des tremplins, des commandes clavier, des rotations aériennes, six figures de style déclenchées par le pilote, un score avec combo, des réceptions validées, pause, reprise, redémarrage, choix de peinture et sauvegarde locale. Le garage complet avec pièces et équipements déblocables, ainsi que des animations corporelles dédiées à toutes les figures, restent des évolutions futures.
+La version actuelle comprend une moto low-poly, un pilote articulé avec des poses dédiées pour les figures freestyle, une piste procédurale plus détaillée avec biomes, cactus, rochers, mesas et balises de tremplins, ainsi qu'une ambiance de vent et un son de moteur synthétisés localement avec Web Audio. Le garage avec motos, pièces et équipements déblocables reste une évolution future.
 
 ## Limites connues
 
 - Le jeu requiert WebGL et une connexion pour charger Three.js depuis jsDelivr.
-- Le test visuel dans un navigateur et le réglage réel du déploiement Pages restent à faire après activation Pages.
+- Le test visuel dans un navigateur et le réglage réel du déploiement Pages restent à vérifier.
+- Les sons sont synthétisés au lancement dans le navigateur; aucun fichier audio externe n'est requis.
 - Les paysages et modèles sont générés par le code; aucun fichier d'image externe n'est requis.
