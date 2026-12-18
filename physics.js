@@ -14,13 +14,8 @@ export class RiderPhysics{
     this.pitch=0;this.roll=0;this.groundPitch=0;
     this.airPitch=0;this.airYaw=0;this.airPitchRate=0;this.airYawRate=0;
     this.throttle=0;this.brake=0;this.steer=0;
-    this.boostTimer=0;
     this.distance=0;this.jumpBuffer=0;this.justLaunched=false;
     this.previousGround=this.y-.52;
-  }
-  triggerBoost(){
-    this.boostTimer=1.45;
-    this.speed=Math.max(this.speed+13,34);
   }
   jump(charge=0){
     if(this.grounded&&!this.crashed){
@@ -38,26 +33,22 @@ export class RiderPhysics{
     return Math.atan2(hFront-hBack,step*2);
   }
   step(dt,input){
-    if(this.crashed)return{landed:false,crashed:true,takeoff:false,airborne:!this.grounded,wasGrounded:this.grounded};
-    let takeoff=this.justLaunched;this.justLaunched=false;
+    if(this.crashed)return{landed:false,crashed:true,takeoff:false,impact:0,airborne:!this.grounded,wasGrounded:this.grounded};
+    let takeoff=this.justLaunched,impact=0;this.justLaunched=false;
     const wasGrounded=this.grounded;
     const prevGround=this.terrain.heightAt(this.x,this.z);
     const prevSlope=this.slopeAt(this.x,this.z,this.heading);
-
-    if(this.boostTimer>0)this.boostTimer=Math.max(0,this.boostTimer-dt);
-    const maxSpeed=this.boostTimer>0?45:36;
 
     // Smooth acceleration & braking (ArrowUp/Down also work on ground)
     const accel=Boolean(input.accelerate||(wasGrounded&&input.flipForward));
     const braking=Boolean(input.brake||(wasGrounded&&input.flipBack));
     this.throttle+=(Number(accel)-this.throttle)*Math.min(1,dt*10);
     this.brake+=(Number(braking)-this.brake)*Math.min(1,dt*14);
-    const drag=this.speed>0?1.5:this.speed<0?-2.4:0;
-    const boostPush=this.boostTimer>0?15:0;
-    this.speed+=(this.throttle*22+boostPush-this.brake*28-drag)*dt;
-    this.speed=clamp(this.speed,-2,maxSpeed);
+    const drag=this.speed>0?1.45:this.speed<0?-2.4:0;
+    this.speed+=(this.throttle*23-this.brake*28-drag)*dt;
+    this.speed=clamp(this.speed,-2,37);
 
-    // Steering aligned with track curves: left (+heading), right (-heading)
+    // Steering aligned with natural trail curves: left (+heading), right (-heading)
     const trackHead=this.terrain.trackHeading?this.terrain.trackHeading(this.z):0;
     const turn=(input.left?1:0)-(input.right?1:0);
     this.steer+=(turn-this.steer)*Math.min(1,dt*11);
@@ -65,7 +56,7 @@ export class RiderPhysics{
     if(wasGrounded){
       this.heading+=this.steer*dt*2.15*speedFactor;
       if(turn===0){
-        this.heading+=(trackHead-this.heading)*Math.min(1,dt*1.35*speedFactor);
+        this.heading+=(trackHead-this.heading)*Math.min(1,dt*1.3*speedFactor);
       }
       this.heading=clamp(this.heading,trackHead-.85,trackHead+.85);
     }else{
@@ -79,7 +70,7 @@ export class RiderPhysics{
     this.z+=fwdZ*this.speed*dt;
     this.distance+=Math.max(0,this.speed)*dt;
 
-    // Wide curving track corridor containment
+    // Wide curving trail corridor containment
     const centerX=this.terrain.trackCenterX?this.terrain.trackCenterX(this.z):0;
     const trackLimit=13.4;
     const offset=this.x-centerX;
@@ -96,10 +87,10 @@ export class RiderPhysics{
     const slope=this.slopeAt(this.x,this.z,this.heading);
     let landed=false,crashed=false;
 
-    // Strong natural launch when cresting a ramp at speed
+    // Natural launch when cresting a dirt jump at speed
     if(wasGrounded&&this.speed>6&&(ground<prevGround-.08||(prevSlope>.15&&slope<prevSlope-.12))){
       this.y=prevGround+.52;
-      this.vy=Math.max(5.8,Math.sin(Math.max(0,prevSlope))*this.speed*1.35+(prevGround-ground)*7.5);
+      this.vy=Math.max(6.2,Math.sin(Math.max(0,prevSlope))*this.speed*1.38+(prevGround-ground)*7.5);
       this.grounded=false;takeoff=true;
       this.airPitch=clamp(prevSlope,-.3,.6);
       this.airPitchRate=0;this.airYawRate=0;
@@ -125,6 +116,7 @@ export class RiderPhysics{
 
       const wheelBottom=this.y-.52;
       if(wheelBottom<=ground&&this.vy<=0){
+        impact=Math.min(1,Math.abs(this.vy)/15);
         this.y=ground+.52;this.vy=0;this.grounded=true;landed=true;
         const pitchErr=Math.abs(wrapAngle(this.airPitch-slope));
         const yawErr=Math.abs(wrapAngle(this.airYaw));
@@ -140,9 +132,9 @@ export class RiderPhysics{
       this.y=ground+.52;this.vy=0;
       this.airPitch=0;this.airYaw=0;this.airPitchRate=0;this.airYawRate=0;
       this.groundPitch+=(slope-this.groundPitch)*Math.min(1,dt*14);
-      const wheelie=this.boostTimer>0?.15:(accel&&this.speed>3&&this.speed<16?.1:0);
-      this.pitch=this.groundPitch+wheelie;
-      // Positive rotation.z leans LEFT (-X), matching turn > 0
+      const wheelie=accel&&this.speed>3&&this.speed<17?.11:0;
+      const brakeDive=braking&&this.speed>4?-.08:0;
+      this.pitch=this.groundPitch+wheelie+brakeDive;
       const targetRoll=this.steer*speedFactor*.38;
       this.roll+=(targetRoll-this.roll)*Math.min(1,dt*10);
     }
@@ -152,6 +144,6 @@ export class RiderPhysics{
       if(this.grounded)this.jump(0);
     }
     this.previousGround=ground;
-    return{landed,crashed,airborne:!this.grounded,wasGrounded,takeoff};
+    return{landed,crashed,airborne:!this.grounded,wasGrounded,takeoff,impact};
   }
 }

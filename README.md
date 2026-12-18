@@ -25,7 +25,7 @@ Le dépôt doit être public pour publier avec GitHub Pages sur les offres GitHu
 
 ## Version actuelle
 
-La version actuelle comprend une moto low-poly, un pilote articulé en tenue de motocross, une caméra 3e personne dynamique (FOV évolutif et léger roulis en virage) et une carte plus large avec de vrais virages relevés. La piste de terre intègre des rampes kickers et tables, des plaques de turbo boost, des anneaux aériens bonus, des arches FMX, des tentes paddock, des bottes de paille, des piles de pneus, des tours d'éclairage, des panneaux de virage, des barrières, des cactus, des arbres multi-niveaux, des amas rocheux et des mesas. La poussière suit la moto, les réceptions déclenchent un anneau et des étincelles, et l'ambiance sonore est synthétisée par Web Audio.
+La version actuelle est un jeu de motocross freeride en pleine nature : un sentier de terre sinueux avec virages relevés naturels traverse forêts de pins et bouleaux, canyons rocheux, arches de pierre naturelles, rondins moussus, souches, fleurs sauvages, mesas et montagnes, sans aucun décor de course ni bonus arcade. Les sauts naturels en terre sont répartis régulièrement tous les 45 mètres le long du sentier. La moto dispose d'une fourche directionnelle et d'une suspension ressort-amortisseur, et le pilote articulé (tête, torse, coudes, genoux et déplacement du corps) adapte sa posture en virage, au saut, en figure et à la réception.
 
 ## Limites connues
 
