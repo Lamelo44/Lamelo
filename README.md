@@ -9,8 +9,8 @@ Ouvre `index.html` depuis un serveur statique ou la page GitHub Pages du dépôt
 - `Z` accélérer · `S` freiner · `Q` / `D` tourner; les commandes sont lissées pour éviter les virages brusques
 - Maintenir puis relâcher `Espace` pour charger et déclencher un saut
 - `↑` / `↓` en l'air : frontflip / backflip · maintenir `Q` / `D` en l'air : spin
-- `A` No Hander · `E` Superman · `R` Heel Clicker · `F` Can Can · `T` Tsunami · `W` Whip
-- Caméra isométrique verrouillée sur la moto · `Échap` pause
+- `A` / `1` No Hander · `E` / `2` Superman · `R` / `3` Heel Clicker · `F` / `4` Can Can · `T` / `5` Tsunami · `W` / `6` Whip
+- Caméra 3e personne dynamique derrière la moto · `Échap` pause
 
 Les points des figures ne sont accordés qu'après une réception correcte. Le score, le record, la couleur de la moto et le meilleur combo sont conservés dans `localStorage`. Le bouton `♫` coupe ou réactive l'ambiance et le moteur.
 
@@ -25,7 +25,7 @@ Le dépôt doit être public pour publier avec GitHub Pages sur les offres GitHu
 
 ## Version actuelle
 
-La version actuelle comprend une moto low-poly, un pilote articulé en tenue de motocross, des commandes fluides avec suivi de pente sur les rampes et une caméra isométrique verrouillée sur la moto avec ombres dynamiques. La piste de terre est bordée de talus, d'arches FMX, de tentes paddock, de bottes de paille, de piles de pneus, de tours d'éclairage, de panneaux, de barrières, de cactus, d'arbres multi-niveaux, de rochers groupés, de mesas à sommet plat et de couverture végétale. La poussière suit la moto et les réceptions déclenchent un anneau au sol et une gerbe de poussière. L'ambiance de vent et le moteur sont synthétisés localement par Web Audio.
+La version actuelle comprend une moto low-poly, un pilote articulé en tenue de motocross, une caméra 3e personne dynamique (FOV évolutif et léger roulis en virage) et une carte plus large avec de vrais virages relevés. La piste de terre intègre des rampes kickers et tables, des plaques de turbo boost, des anneaux aériens bonus, des arches FMX, des tentes paddock, des bottes de paille, des piles de pneus, des tours d'éclairage, des panneaux de virage, des barrières, des cactus, des arbres multi-niveaux, des amas rocheux et des mesas. La poussière suit la moto, les réceptions déclenchent un anneau et des étincelles, et l'ambiance sonore est synthétisée par Web Audio.
 
 ## Limites connues
 
