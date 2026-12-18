@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#111827"><meta name="description" content="FMX Infinite — jeu de motocross freestyle en 3D.">
+  <title>FMX Infinite — Freestyle Motocross</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main id="game-shell" aria-label="Jeu FMX Infinite">
+    <div id="viewport"></div>
+    <header class="topbar"><a class="brand" href="#" aria-label="FMX Infinite"><span class="brand-mark">F</span><span>FMX <b>INFINITE</b></span></a><div class="top-right"><span class="live-dot"></span><span>MODE FREESTYLE</span><button id="pause-button" class="icon-button" aria-label="Pause" title="Pause (Échap)">Ⅱ</button></div></header>
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="score-card"><span class="eyebrow">SCORE</span><strong id="score">000000</strong><span id="combo" class="combo hidden">COMBO ×1</span></div>
+      <div class="metrics"><div><span class="eyebrow">VITESSE</span><b><span id="speed">0</span><small> KM/H</small></b></div><i></i><div><span class="eyebrow">DISTANCE</span><b><span id="distance">0</span><small> M</small></b></div><i></i><div><span class="eyebrow">RECORD</span><b><span id="record">0</span><small> PTS</small></b></div></div>
+      <div class="trick-feed" id="trick-feed"></div>
+      <div class="air-meter hidden" id="air-meter"><span class="eyebrow">TEMPS EN L'AIR</span><b id="air-time">0.0s</b><div class="meter-track"><i id="air-fill"></i></div></div>
+    </section>
+    <div class="toast" id="toast"></div>
+    <aside class="controls-hint" id="controls-hint"><span class="key">Z</span><span>ACCÉLÉRER</span><span class="key">Q</span><span class="key">D</span><span>TOURNER</span><span class="hint-divider"></span><span class="key">ESPACE</span><span>SAUT</span></aside>
+    <section class="overlay" id="start-screen"><div class="modal hero-modal"><div class="hero-kicker"><span class="live-dot"></span> TERRAIN PROCÉDURAL • 3D</div><h1>FMX<br><em>INFINITE</em></h1><p>La piste ne s'arrête jamais. Enchaîne les figures, pose propre et bats ton record.</p><div class="hero-stats"><div><b>∞</b><span>PISTE SANS FIN</span></div><div><b>11</b><span>FIGURES</span></div><div><b>×10</b><span>COMBO MAX</span></div></div><div class="paint-row"><span>COULEUR DE LA MOTO</span><div id="paint-swatches"></div></div><button id="start-button" class="primary-button">PRENDRE LE DÉPART <span>→</span></button><div class="best-line">MEILLEUR SCORE <b id="menu-record">0</b></div></div></section>
+    <section class="overlay hidden" id="pause-screen"><div class="modal compact-modal"><div class="eyebrow">PAUSE</div><h2>Reprends ton souffle.</h2><p>La prochaine rampe t'attend.</p><button id="resume-button" class="primary-button">REPRENDRE <span>→</span></button><button id="restart-button" class="secondary-button">RECOMMENCER LA RUN</button></div></section>
+    <section class="overlay hidden" id="crash-screen"><div class="modal compact-modal"><div class="eyebrow">CHUTE</div><h2>Ça arrive aux meilleurs.</h2><p id="crash-summary">Tes figures sont perdues — repars plus fort.</p><button id="retry-button" class="primary-button">REPARTIR <span>→</span></button><button id="crash-menu-button" class="secondary-button">RETOUR AU MENU</button></div></section>
+    <footer class="bottom-bar"><span>FMX INFINITE <i>·</i> V.1.0</span><span><span class="webgl-dot"></span> WEBGL ACTIF</span><span id="fps">60 FPS</span></footer>
+  </main>
+</body>
+</html>
