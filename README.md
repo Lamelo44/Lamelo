@@ -10,7 +10,7 @@ Ouvre `index.html` depuis un serveur statique ou la page GitHub Pages du dépôt
 - Maintenir puis relâcher `Espace` pour charger et déclencher un saut
 - `↑` / `↓` en l'air : frontflip / backflip · `Q` / `D` en l'air : rotation
 - `A` No Hander · `E` Superman · `R` Heel Clicker · `F` Can Can · `T` Tsunami · `W` Whip
-- `C` changer la caméra · `Échap` pause
+- Caméra fixe derrière la moto · `Échap` pause
 
 Les points des figures ne sont accordés qu'après une réception correcte. Le score, le record, la couleur de la moto et le meilleur combo sont conservés dans `localStorage`. Le bouton `♫` coupe ou réactive l'ambiance et le moteur.
 
@@ -25,7 +25,7 @@ Le dépôt doit être public pour publier avec GitHub Pages sur les offres GitHu
 
 ## Version actuelle
 
-La version actuelle comprend une moto low-poly, un pilote articulé avec des poses dédiées pour les figures freestyle, une piste procédurale plus détaillée avec biomes, cactus, rochers, mesas et balises de tremplins, ainsi qu'une ambiance de vent et un son de moteur synthétisés localement avec Web Audio. La poussière est émise par la moto en mouvement; les réceptions déclenchent un anneau au sol, une gerbe de poussière et une légère secousse de caméra. Le garage avec motos, pièces et équipements déblocables reste une évolution future.
+La version actuelle comprend une moto low-poly, un pilote articulé en tenue de motocross avec protections, des poses dédiées aux figures freestyle et des mouvements visibles de la moto en l'air. La caméra reste verrouillée derrière la moto à distance constante, sans zoom, secousse ni changement de vue. La piste procédurale comprend des biomes, cactus, rochers, mesas et balises de tremplins, avec une ambiance de vent et un moteur synthétisés localement par Web Audio. La poussière suit la moto; les réceptions déclenchent un anneau au sol et une gerbe de poussière. Le garage avec motos et équipements déblocables reste une évolution future.
 
 ## Limites connues
 
