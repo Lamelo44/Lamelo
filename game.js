@@ -16,6 +16,11 @@ const ATMOSPHERES=[
 ];
 let renderer,scene,camera,hemi,sun,sunOrb,terrain,physics,tricks,bike,rider,frontWheel,rearWheel,visualEffects,frameId,lastTime=0,running=false,paused=false,gameOver=false,combo=0,lastLanding=0,runScore=0,runMaxCombo=0,charge=0,chargeStart=0,frameCount=0,fpsStart=performance.now(),paintIndex=Math.max(0,Math.min(PAINTS.length-1,profile.paint)),camHeading=0,camRoll=0,atmoPhase=0,lastAtmoIdx=-1;
 const keys=new Set(),justPressed=new Set(),tmpColA=new THREE.Color(),tmpColB=new THREE.Color();
+const DIR_TRICKS={forward:['superman','tsunami','kissofdeath'],back:['lazyboy','cordova','cliffhanger'],left:['whip','nacnac','cancan'],right:['heelclicker','indianair','nohander']};
+const KEY_TO_DIR={z:'forward',w:'forward',arrowup:'forward',s:'back',arrowdown:'back',q:'left',a:'left',arrowleft:'left',d:'right',arrowright:'right'};
+const dirCursor={forward:0,back:0,left:0,right:0};
+const airHoldTime={forward:0,back:0,left:0,right:0};
+const takeoffHeldDirs=new Set();
 function init(){
  const host=$('viewport');try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch(e){$('start-screen').classList.add('hidden');host.innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;padding:28px;background:#12191b;color:#fff;font:20px sans-serif;text-align:center">WebGL est nécessaire pour jouer. Essaie un navigateur récent avec l’accélération matérielle activée.</div>';return;}
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;host.appendChild(renderer.domElement);
@@ -105,10 +110,41 @@ function buildSwatches(){const root=$('paint-swatches');PAINTS.forEach((c,i)=>{c
 function bindUI(){$('sound-button').textContent=soundscape.enabled?'♫':'×';$('sound-button').title=soundscape.enabled?'Son activé':'Son coupé';$('sound-button').setAttribute('aria-label',soundscape.enabled?'Couper le son':'Activer le son');window.addEventListener('keydown',e=>{const key=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();if(!keys.has(key))justPressed.add(key);keys.add(key);if(key==='escape'){if(!ui.start.classList.contains('hidden'))return;paused?resume():pause();}if(key==='m'&&running&&!paused&&!gameOver){atmoPhase=(Math.floor(atmoPhase)+1)%ATMOSPHERES.length;toast(ATMOSPHERES[Math.floor(atmoPhase)].name);}if(key===' '&&running&&!paused&&!gameOver){chargeStart=performance.now();}});window.addEventListener('keyup',e=>{const key=e.key.toLowerCase();keys.delete(key);if(key===' '&&running&&!paused&&!gameOver){const held=Math.max(0,Math.min(1,(performance.now()-chargeStart)/850));if(physics.grounded)physics.jump(held);}});
   $('start-button').onclick=()=>startGame();$('sound-button').onclick=()=>{const on=soundscape.toggle();$('sound-button').textContent=on?'♫':'×';$('sound-button').title=on?'Son activé':'Son coupé';$('sound-button').setAttribute('aria-label',on?'Couper le son':'Activer le son');};$('pause-button').onclick=()=>running&&!paused?pause():null;$('resume-button').onclick=resume;$('restart-button').onclick=()=>startGame();$('retry-button').onclick=()=>startGame();$('crash-menu-button').onclick=()=>{gameOver=true;running=false;soundscape.setPaused(true);showOnly(ui.start);};window.addEventListener('resize',resize);}
 function showOnly(target){[ui.start,ui.pause,ui.crash].forEach(el=>el.classList.add('hidden'));if(target)target.classList.remove('hidden');}
-function startGame(){soundscape.start();soundscape.setPaused(false);physics.reset();terrain.update(0);camHeading=physics.heading;camRoll=0;Object.assign(bike.userData.anim,{suspPos:0,suspVel:0,landingSquat:0,takeoffPulse:0,airTime:0,trickTime:0,activeTrick:null,visualPitch:0,visualRoll:0,visualTrickPitch:0,visualTrickRoll:0,visualTrickYaw:0});if(rider)rider.position.set(0,0,0);runScore=0;combo=0;lastLanding=0;runMaxCombo=0;tricks.begin();gameOver=false;paused=false;running=true;ui.score.textContent='000000';ui.combo.classList.add('hidden');ui.trickFeed.innerHTML='';showOnly(null);$('controls-hint').classList.remove('hidden');}
+function startGame(){soundscape.start();soundscape.setPaused(false);physics.reset();terrain.update(0);camHeading=physics.heading;camRoll=0;takeoffHeldDirs.clear();airHoldTime.forward=airHoldTime.back=airHoldTime.left=airHoldTime.right=0;Object.assign(bike.userData.anim,{suspPos:0,suspVel:0,landingSquat:0,takeoffPulse:0,airTime:0,trickTime:0,activeTrick:null,visualPitch:0,visualRoll:0,visualTrickPitch:0,visualTrickRoll:0,visualTrickYaw:0});if(rider)rider.position.set(0,0,0);runScore=0;combo=0;lastLanding=0;runMaxCombo=0;tricks.begin();gameOver=false;paused=false;running=true;ui.score.textContent='000000';ui.combo.classList.add('hidden');ui.trickFeed.innerHTML='';showOnly(null);$('controls-hint').classList.remove('hidden');}
 function pause(){if(!running||gameOver)return;paused=true;soundscape.setPaused(true);showOnly(ui.pause);}
 function resume(){paused=false;soundscape.setPaused(false);showOnly(null);lastTime=performance.now();}
-function inputState(){return{accelerate:keys.has('z'),brake:keys.has('s'),left:keys.has('q')||keys.has('arrowleft'),right:keys.has('d')||keys.has('arrowright'),flipForward:keys.has('arrowup'),flipBack:keys.has('arrowdown'),whip:keys.has('w')||keys.has('x')};}
+function isDirHeld(dir){
+ if(dir==='forward')return keys.has('z')||keys.has('w')||keys.has('arrowup');
+ if(dir==='back')return keys.has('s')||keys.has('arrowdown');
+ if(dir==='left')return keys.has('q')||keys.has('a')||keys.has('arrowleft');
+ if(dir==='right')return keys.has('d')||keys.has('arrowright');
+ return false;
+}
+function triggerDirTrick(dir){
+ const pool=DIR_TRICKS[dir];if(!pool||!pool.length)return;
+ let pick=null;
+ for(let i=0;i<pool.length;i++){
+  const idx=(dirCursor[dir]+i)%pool.length;
+  if(!tricks.done.has(pool[idx])){pick=pool[idx];dirCursor[dir]=(idx+1)%pool.length;break;}
+ }
+ if(!pick){pick=pool[dirCursor[dir]%pool.length];dirCursor[dir]=(dirCursor[dir]+1)%pool.length;}
+ tricks.trigger(pick);
+ bike.userData.anim.activeTrick=pick;
+ bike.userData.anim.trickTime=0;
+}
+function inputState(){
+ const grounded=!physics||physics.grounded;
+ const fwd=isDirHeld('forward'),back=isDirHeld('back'),left=isDirHeld('left'),right=isDirHeld('right');
+ if(grounded)return{accelerate:fwd,brake:back,left,right,flipForward:false,flipBack:false,whip:false};
+ return{
+  accelerate:false,brake:false,
+  left:left&&!takeoffHeldDirs.has('left')&&airHoldTime.left>.24,
+  right:right&&!takeoffHeldDirs.has('right')&&airHoldTime.right>.24,
+  flipForward:fwd&&!takeoffHeldDirs.has('forward')&&airHoldTime.forward>.26,
+  flipBack:back&&!takeoffHeldDirs.has('back')&&airHoldTime.back>.26,
+  whip:bike?.userData?.anim?.activeTrick==='whip'
+ };
+}
 function showTrick(name,points){const n=document.createElement('div');n.className='trick-pop';n.innerHTML='<span>'+name+'</span><b>+'+points+'</b>';ui.trickFeed.prepend(n);while(ui.trickFeed.children.length>4)ui.trickFeed.lastChild.remove();setTimeout(()=>n.remove(),2600);}
 function toast(text){ui.toast.textContent=text;ui.toast.classList.remove('show');void ui.toast.offsetWidth;ui.toast.classList.add('show');}
 function crash(){running=false;gameOver=true;soundscape.setPaused(true);visualEffects.impact(physics.x,terrain.heightAt(physics.x,physics.z)+.06,physics.z,physics.heading);const result=saveRun(runScore,runMaxCombo);ui.record.textContent=ui.menuRecord.textContent=result.best.toLocaleString('fr-FR');$('crash-summary').textContent='Run : '+runScore.toLocaleString('fr-FR')+' pts · '+Math.floor(physics.distance)+' m. Les figures non posées ne comptent pas.';showOnly(ui.crash);}
@@ -331,10 +367,35 @@ function updateAtmosphere(dt){
  if(ui.atmo&&idx!==lastAtmoIdx){lastAtmoIdx=idx;ui.atmo.textContent=a.name;}
 }
 function updateBike(dt){
- const state=inputState(),anim=bike.userData.anim;
- const trickMap={a:'nohander','1':'nohander',e:'superman','2':'superman',r:'heelclicker','3':'heelclicker',f:'cancan','4':'cancan',t:'tsunami','5':'tsunami',w:'whip',x:'whip','6':'whip',g:'nacnac','7':'nacnac',c:'cordova','8':'cordova',v:'indianair','9':'indianair',b:'lazyboy','0':'lazyboy',n:'cliffhanger',y:'kissofdeath'};
- for(const key of justPressed){if(!physics.grounded){const id=trickMap[key];if(id){tricks.trigger(id);anim.activeTrick=id;anim.trickTime=0;}}}
+ const anim=bike.userData.anim;
+ if(!physics.grounded){
+  for(const dir of ['forward','back','left','right']){
+   if(!isDirHeld(dir)){takeoffHeldDirs.delete(dir);airHoldTime[dir]=0;}
+   else if(!takeoffHeldDirs.has(dir)){airHoldTime[dir]+=dt;}
+  }
+  const triggered=new Set();
+  for(const key of justPressed){
+   const dir=KEY_TO_DIR[key];
+   if(dir&&!triggered.has(dir)){
+    takeoffHeldDirs.delete(dir);
+    airHoldTime[dir]=0;
+    triggerDirTrick(dir);
+    triggered.add(dir);
+   }
+  }
+ }else{
+  takeoffHeldDirs.clear();
+  airHoldTime.forward=airHoldTime.back=airHoldTime.left=airHoldTime.right=0;
+ }
+ const state=inputState();
  const wasAirborne=!physics.grounded,event=physics.step(dt,state);
+ if(event.takeoff){
+  takeoffHeldDirs.clear();
+  for(const dir of ['forward','back','left','right']){
+   airHoldTime[dir]=0;
+   if(isDirHeld(dir))takeoffHeldDirs.add(dir);
+  }
+ }
  if(wasAirborne)tricks.update(dt,!physics.grounded,Math.max(0,physics.y-terrain.heightAt(physics.x,physics.z)),{pitch:physics.airPitch,yaw:physics.airYaw});
  bike.position.set(physics.x,physics.y,physics.z);
  animateBike(dt,state,event);animateRider(dt,event,state);
